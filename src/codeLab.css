@@ -1,0 +1,296 @@
+/* The writing surface stays mounted when the adjacent editor changes size. */
+#mm-study #app.workspace .workhead .codeLaunch{gap:7px;padding:8px 13px;border:1px solid #d5e4fe;background:#eff5ff;color:#185ace;font-weight:710}
+#mm-study #app.workspace .workhead .codeLaunch:hover{background:#deebff}
+#mm-study #app.workspace.coding .workhead .codeLaunch{color:white;background:#235cdb;border-color:#235cdb}
+#mm-study #app.workspace.coding #desk>:is(#reader,#stage){flex:0 0 var(--sourceSize);min-height:0;min-width:0}
+#mm-study #app.workspace.coding #desk.stackCode{flex-direction:column}
+#mm-study #app.workspace.coding #desk.stackCode>:is(#reader,#stage){width:100%;height:auto}
+#mm-study #app.workspace.coding #desk :is(#divider,#lesson){display:none}
+#codeGrip{flex:none;width:15px;display:grid;place-items:center;cursor:col-resize;touch-action:none}
+#codeGrip:after{content:'';height:54px;width:4px;background:#b6c6df;border-radius:4px}
+.stackCode #codeGrip{height:14px;width:100%;cursor:row-resize}
+.stackCode #codeGrip:after{height:4px;width:52px}
+#codeGrip:is(:hover,:active):after{background:#3475ed}
+#mm-study #app.workspace.coding.fullCode #desk>:not(#codeLab),#mm-study #app.workspace.coding.fullCode>:is(.tools,.workfoot){display:none}
+#mm-study #app.workspace.coding.fullCode #desk{margin:10px}
+#mm-study #app.workspace #codeLab{
+ --line:#2b3c55;--dim:#a4b7d0;--code-font:Consolas,'Cascadia Mono','Courier New',monospace;
+ flex:1;align-self:stretch;container:lab / inline-size;min-width:0;min-height:0;
+ display:flex;flex-direction:column;color:#e4ebfa;background:#152238;border:1px solid #223552;
+ border-radius:14px;box-shadow:0 3px 8px #18325b11;overflow:hidden;font:500 13px var(--ui);
+}
+#mm-study #app #codeLab [hidden]{display:none!important}
+#mm-study #app #codeLab :is(header,.codeTabs,footer,.stdin){display:flex;align-items:center;gap:7px;flex-shrink:0}
+#mm-study #app #codeLab>header{padding:10px 12px;background:#1a2b45;border-bottom:1px solid var(--line);gap:5px}
+#mm-study #app #codeLab .codeSpace{flex:1}
+#mm-study #app #codeLab :is(header,.codeTabs,.stdin) button,#mm-study #app #codeLab select{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-width:0;min-height:32px;padding:6px 8px;
+ font:630 13px var(--ui);color:#c6d6ef;border:0;border-radius:8px;background:transparent;box-shadow:none;cursor:pointer
+}
+#mm-study #app #codeLab :is(header,.codeTabs,.stdin) button:hover,#mm-study #app #codeLab select:hover{background:#2c4160;color:white}
+#mm-study #app #codeLab .ic{width:17px;height:17px;flex:none;color:inherit}
+#mm-study #app #codeLab .langSelect{position:relative;display:flex;align-items:center}
+#mm-study #app #codeLab .langSelect .ic{position:absolute;left:8px;pointer-events:none;color:#82d8ff}
+#mm-study #app #codeLab .langSelect .ic:last-child{left:auto;right:6px;width:14px;color:#b1c3de}
+#mm-study #app #codeLab .langSelect select{appearance:none;min-height:35px;padding:5px 25px 5px 31px;background:#253955;color:white}
+#mm-study #app #codeLab select option{background:#21344f;color:white}
+#mm-study #app #codeLab button.startCode{background:#67e1bd;color:#062e32;min-height:35px;min-width:36px;font-weight:800;padding:6px 13px;margin-inline:3px}
+#mm-study #app #codeLab button.startCode:hover{background:#87f0d1}
+#mm-study #app #codeLab .startCode .ic{fill:currentColor;width:14px;height:14px}
+#mm-study #app #codeLab button.startCode.running{color:#421622;background:#ffb1b1}
+#mm-study #app #codeLab .codeTabs{background:#112037;padding:0 12px;height:40px;border-bottom:1px solid var(--line)}
+#mm-study #app #codeLab .codeTabs strong{align-self:stretch;display:flex;align-items:center;gap:8px;color:#edf5ff;border-bottom:2px solid #7ab7ff;font:600 13px var(--code-font);padding:0 5px}
+#mm-study #app #codeLab .codeTabs :is(button,select){min-height:28px;font-size:12px;padding:5px;color:#acc3e3}
+#mm-study #app #codeLab .codeTabs .sampleCode{color:#85caff}
+#mm-study #app #codeLab .where{color:#a7bbd9;font-size:12px;white-space:nowrap}
+#codeLab .editorSlot{flex:1;min-height:0;overflow:hidden}
+#codeLab .cm-editor{height:100%;outline:none!important;letter-spacing:normal}
+#codeLab .cm-scroller{font:16px/1.65 var(--code-font);overflow:auto;font-variant-ligatures:none}
+#codeLab .cm-content{padding:14px 0 42px}
+#codeLab .cm-line{padding:0 12px}
+#codeLab .cm-gutters{padding-left:6px;background:#152238;color:#758baa;border:0;min-width:39px}
+#codeLab .cm-activeLine,#codeLab .cm-activeLineGutter{background:#1d304d}
+#codeLab .cm-activeLineGutter{color:#bfdaff}
+#codeLab .cm-placeholder{color:#91a6c3}
+#codeLab .cm-tooltip{border:1px solid #415879;border-radius:7px;background:#21334c;color:#e0eafd;box-shadow:0 9px 26px #06112460;max-width:min(90cqi,510px)}
+#codeLab .cm-tooltip-autocomplete>ul{font:14px/1.6 var(--code-font);max-height:min(28vh,215px)}
+#codeLab .cm-tooltip-autocomplete>ul>li{padding:3px 10px}
+#codeLab .cm-tooltip-autocomplete>ul>li[aria-selected]{color:white;background:#2c5dad}
+#codeLab .cm-completionDetail{font-size:12px;color:#c1d3eb;font-style:normal}
+#codeLab .cm-tooltip.cm-completionInfo{font:13px/1.5 var(--ui);padding:10px}
+#codeLab .cm-tooltip-lint,#codeLab .codeSignature{display:block;font:13px/1.5 var(--code-font);padding:5px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
+#codeLab .cm-search{background:#243955;color:#f0f5ff}
+#codeLab .cm-search input.cm-textfield{background:#14263f;color:white}
+#codeLab .consoleGrip{height:8px;flex:none;cursor:row-resize;touch-action:none;background:linear-gradient(transparent 3px,#304665 3px,#304665 4px,#101c30 4px)}
+#codeLab .consoleGrip:hover{background:#386698}
+#codeLab .codeConsole{display:flex;flex-direction:column;background:#101c30;flex:0 1 var(--logHeight,26%);min-height:105px;overflow:hidden}
+#mm-study #app #codeLab .codeConsole header{min-height:36px;padding:1px 12px;color:#bacedf}
+#mm-study #app #codeLab .codeConsole header button{min-height:28px;padding:5px}
+#codeLab .runState{font-size:12px;color:#90baf7}
+#codeLab .runState.ok{color:#73e2c4}
+#codeLab :is(.failed,.problem){color:#ffacaa}
+#codeLab .trace{color:#facfc1}
+#codeLab .log{flex:1;min-height:0;font:15px/1.5 var(--code-font);white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;user-select:text;padding:6px 16px}
+#codeLab :is(.log,.cm-scroller,.cm-tooltip-autocomplete ul){scrollbar-color:#405472 transparent;scrollbar-width:thin}
+#codeLab .log:empty:before{content:'Вывод программы';color:#8499b9;font:13px var(--ui)}
+#codeLab .stdin{margin:4px 12px 9px;border:1px solid #4878b5;padding:2px 6px 2px 11px;background:#1a304f;border-radius:9px;color:#8fbaff}
+#codeLab .echo{color:#82e7c8}
+#mm-study #app #codeLab .stdin input{flex:1;width:40px;min-width:0;height:30px;font:15px var(--code-font);outline:0;background:transparent;color:white;box-shadow:none;border:0;padding:2px}
+#mm-study #app #codeLab .stdin input::placeholder{color:#a9bddb}
+#mm-study #app #codeLab .stdin button{min-height:27px;padding:4px 6px;color:#acbfde;font-size:11px}
+#mm-study #app #codeLab .stdin .eof svg{display:none}
+#mm-study #app #codeLab .stdin .sendLine{background:#366de0;color:white}
+#codeLab.folded .codeConsole{flex:0 0 37px;min-height:37px}
+#codeLab.folded .toggleConsole{transform:rotate(180deg)}
+#mm-study #app #codeLab footer{min-height:29px;gap:17px;background:#172941;padding:3px 14px;font-size:11px;color:#a6bad7}
+#codeLab .codeSave{color:#91d6c6}
+#codeLab .codeSave:empty{display:none}
+#modal .libBox{display:grid;gap:14px;min-width:0}
+#modal .libBox p{color:#3b5272;margin:0;font:14px/1.6 var(--ui)}
+#modal .libAdd{background:#2261de;color:white;min-height:42px}
+#modal .libError{font-size:13px;color:#b23750;white-space:pre-wrap;overflow-wrap:anywhere}
+#modal .libError:empty,#modal .libItems:empty{display:none}
+#modal .libItems{max-height:38vh;overflow:auto}
+#modal .libItems section{border-top:1px solid #e4edf7;margin-bottom:8px}
+#modal .libItems section div{display:flex;align-items:center;justify-content:space-between;font-size:14px;overflow-wrap:anywhere}
+#modal .libItems .libUse{display:flex;width:100%;min-height:36px;justify-content:space-between;color:#2256b2;background:#f0f6ff;margin-bottom:4px;text-align:left;overflow-wrap:anywhere}
+#modal .libBox small{color:#627897}
+@container lab (width<520px){
+ #mm-study #app #codeLab button.modules span,#codeLab .codeShortcut{display:none}
+ #mm-study #app #codeLab>header{padding:7px 8px;gap:2px}
+ #codeLab .cm-scroller{font-size:14px}
+ #codeLab .cm-gutters{min-width:28px;padding-left:1px}
+ #codeLab .cm-line{padding-inline:7px}
+}
+@container lab (width<408px){
+ #mm-study #app #codeLab button.startCode span,#codeLab .where:has(~.sampleCode:not([hidden])){display:none}
+ #mm-study #app #codeLab .codeTabs{padding:0 6px;gap:3px}
+ #mm-study #app #codeLab button.startCode{padding:6px}
+ #mm-study #app #codeLab .codeTabs select{max-width:84px}
+}
+@media(max-width:1110px){
+ #mm-study #app.workspace .workhead .codeLaunch{padding-inline:8px}
+ #mm-study #app.workspace .workhead .codeLaunch span{display:none}
+}
+@media(max-width:760px){
+ #mm-study #app.workspace .workhead:has(.bookmodes) [data-go=card],#mm-study #app.workspace .workhead:has(.bookmodes) [data-go=export],#mm-study #app.workspace .workhead:has(.bookmodes) [data-go=focus],#mm-study #app.workspace .workhead:has(.bookmodes) [data-go=analyze]{display:none}
+ #mm-study #app.workspace .workhead:has(.bookmodes){gap:2px;padding:5px}
+ #mm-study #app.workspace.coding #desk{margin:4px 6px 6px}
+ #mm-study #app.workspace.coding #codeLab{border-radius:11px}
+ #mm-study #app.workspace.coding .workfoot{min-height:36px}
+ #mm-study #app #codeLab>header{padding-block:5px}
+ #mm-study #app #codeLab .codeTabs{height:32px}
+ #mm-study #app #codeLab footer{display:none}
+ #codeLab .codeConsole{min-height:96px}
+ #mm-study #app #codeLab .codeConsole header{min-height:29px}
+ #codeLab .log{font-size:14px}
+ #codeLab .cm-content{padding-top:6px}
+}
+@media(max-height:610px) and (max-width:790px){
+ #mm-study #app.workspace.coding #desk>:is(#reader,#stage,#codeGrip),#mm-study #app.workspace.coding :is(.tools,.workfoot){display:none}
+ #mm-study #app.workspace.coding #desk #codeLab{flex:1}
+}
+
+@media(max-width:790px){
+ #mm-study #app.workspace.coding .pdfbar .statusSelect{display:none}
+}
+@media(max-width:360px){
+ #mm-study #app.workspace .workhead:has(.bookmodes) .end{display:none}
+ #mm-study #app.workspace .workhead:has(.bookmodes) .bookmodes{flex:1}
+ #mm-study #app.workspace .workhead:has(.bookmodes) .bookmodes button{flex:1;padding-inline:3px}
+ #mm-study #app.workspace .workhead:has(.bookmodes) button{padding-inline:3px;min-width:28px}
+}
+#mm-study #app #codeLab .cm-scroller{letter-spacing:normal}
+#mm-study #app #codeLab .cm-content{user-select:text}
+#mm-study #app #codeLab header button.startCode .ic{color:#062e32}
+#mm-study #app #codeLab button.running .ic{color:#421622}
+
+#mm-study #app.workspace .taskLaunch{color:#175ac6;background:#eef5ff;padding:8px 11px;font-weight:650;gap:6px;border-radius:10px}
+#mm-study #app.workspace .taskLaunch:hover{background:#ddeaff}
+#mm-study #app.workspace .taskLaunch .ic{width:17px}
+#mm-study #app.workspace #stage.pinning{cursor:copy;box-shadow:inset 0 0 0 2px #2374e8}
+#stage.pinning #hint{display:none}
+#mm-study #app.workspace #stage .pinTip{position:absolute;z-index:8;top:10px;left:50%;transform:translateX(-50%);white-space:normal;max-width:96%;width:max-content;background:#16365e;color:white;box-shadow:0 6px 15px #1d376534;padding:10px 15px;font-size:13px;border-radius:12px}
+#modal:has(.exCollect),#modal:has(.pickExercise){width:min(720px,94vw);max-width:94vw;padding:20px;max-height:92dvh}
+.exCollect{display:flex;flex-direction:column;min-width:0;gap:14px}
+.exTop,.exFoot,.manualFoot,.exButtons,.exStrip,.exBooks header{display:flex;gap:8px;align-items:center}
+.exFoot,.manualFoot,.exBooks header{justify-content:space-between}
+#modal .exCollect .exTop button{font-size:14px;padding:8px 12px;color:#24578f;background:#edf3fa}
+#modal .exCollect .exTop .on{background:#1d5ccc;color:white}
+#modal .exCollect .exTop .exManual{margin-left:auto;background:white;border:1px solid #d5e0f0}
+#modal .exCollect .exFoot button{min-height:40px}
+.exList,.pickExercise{max-height:55dvh;min-height:110px;overflow:auto;overscroll-behavior:contain;color:#496082;font-size:14px;padding-right:5px}
+.exList h4,.exBooks h4{margin:18px 0 9px;color:#346393;font-weight:710;font-size:13px;letter-spacing:0}
+.exList h4:first-child{margin-top:0}
+.exRow{display:flex;align-items:center;gap:8px;border-top:1px solid #e6edf7;padding:8px 0}
+#modal .exRow label{margin:0;display:grid;grid-template-columns:20px auto 1fr;align-items:start;gap:8px;flex:1;min-width:0;line-height:1.55;font-size:14px;color:#203752;font-weight:500;cursor:pointer}
+#modal .exRow label span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#modal .exRow b{font-size:13px;color:#2255b2}
+#modal .exRow input{width:16px;height:16px;padding:0;margin:3px 0;accent-color:#1d62d7}
+#modal .exRow button{font-size:13px;gap:2px;color:#2a5cbb}
+#modal .exRow button .ic{width:14px}
+#modal .exCrop{position:relative;line-height:0;width:fit-content;margin:auto;touch-action:none;cursor:crosshair}
+#modal .exCrop canvas{max-width:100%;display:block}
+#modal .exCrop i{position:absolute;outline:2px solid #2260d6;background:#559af433;pointer-events:none}
+#modal .manualFoot label{display:flex;align-items:center;gap:7px;margin:0}
+#modal .manualFoot input{max-width:80px}
+#modal .pickExercise button{display:flex;width:100%;gap:12px;justify-content:start;padding:12px;text-align:left;border-bottom:1px solid #eef2f8}
+#modal .pickExercise button.current{background:#ecf3ff}
+#modal .pickExercise button b{flex:none;color:#275eb7}
+#modal .pickExercise button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+#mm-study #app .exerciseTabs{margin-bottom:20px}
+.exBooks{display:grid;gap:16px;margin:0 auto 36px;max-width:980px}
+.exBooks section{background:white;border:1px solid #dbe6f5;border-radius:18px;padding:21px 24px;min-width:0}
+.exBooks header{font-size:17px;flex-wrap:wrap}
+.exBooks header span{font-size:13px;color:#227660;white-space:nowrap}
+.exBooks .exRecord{border-top:1px solid #eaf0f7}
+.exRecord>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:12px 0;line-height:1.55}
+.exRecord>summary::-webkit-details-marker{display:none}
+.exRecord>summary b{background:#eef4fc;color:#225bbd;padding:5px;line-height:1.5;text-align:center;border-radius:8px;font-size:13px;min-width:32px}
+.exRecord>summary b.done{background:#dff7ed;color:#146a53}
+.exRecord>summary span{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.exRecord>summary .ic{width:17px;color:#52729b}
+.exRecord>summary .ic:nth-last-child(2){color:#197b60}
+.exRecord[open]>summary .ic:last-child{transform:rotate(180deg)}
+.exBody{padding:4px 0 18px 44px;min-width:0}
+.exBody pre{padding:18px;background:#142338;color:#deebff;font:15px/1.6 Consolas,monospace;overflow:auto;border-radius:12px;user-select:text}
+.exOriginal{line-height:1.6;overflow-wrap:anywhere;user-select:text}
+.exClip{display:block;width:100%;max-width:650px;margin:auto;height:auto}
+.exButtons{margin-top:13px}
+.exButtons button:last-child{margin-left:auto}
+#mm-study #app #codeLab .exActive{flex:0 1 auto;min-height:76px;max-height:30%;overflow:auto;background:#fbfcff;color:#203954;padding:6px 13px 10px}
+#mm-study #app #codeLab .exStrip{gap:4px}
+#mm-study #app #codeLab .exStrip span{flex:1}
+#mm-study #app #codeLab .exStrip button{min-height:28px;padding:4px 6px;color:#215bbb;background:#eef4ff;font-size:12px}
+#mm-study #app #codeLab .exStrip button:disabled{opacity:.38}
+#mm-study #app #codeLab .exCondition{font:15px/1.5 var(--ui);user-select:text;margin-top:8px;overflow-wrap:anywhere}
+#mm-study #app #codeLab .codeTabs .approveCode{background:#284e65;color:#99f5db;padding-inline:9px}
+#mm-study #app #codeLab .codeTabs .pinCode{color:#a6d9ff}
+#mm-study #app #codeLab .codeTabs .pinCode:hover{background:#294463}
+@container lab (width<520px){
+ #mm-study #app #codeLab button.pinCode span{display:none}
+ #mm-study #app #codeLab .codeTabs:has(.approveCode:not([hidden])) .hintCode{display:none}
+}
+@container lab (width<420px){
+ #mm-study #app #codeLab .codeTabs:has(select:not([hidden])) .where,#mm-study #app #codeLab .codeTabs:has(select:not([hidden])) .approveCode span{display:none}
+ #mm-study #app #codeLab .exActive{max-height:24%}
+}
+@media(max-width:1210px){#mm-study #app.workspace .workhead .taskLaunch span{display:none}}
+@media(max-width:870px){
+ #mm-study #app.workspace .workhead:has(.bookmodes) [data-go=card],#mm-study #app.workspace .workhead:has(.bookmodes) [data-go=analyze]{display:none}
+}
+@media(max-width:760px){
+ #mm-study #app.workspace .workhead:has(.bookmodes) .taskLaunch{padding-inline:6px}
+ .exBooks section{padding:14px}.exBody{padding:0 0 12px}
+ #modal:has(.exCollect){padding:12px}
+ #modal .exCollect .exTop button{font-size:12px;padding:7px}
+ #modal .exRow button{padding-inline:2px;font-size:12px}
+ #modal .exRow label{font-size:13px;gap:5px}
+ #modal .exRow label span{-webkit-line-clamp:3}
+ #modal .exCrop{width:100%}
+ #mm-study #app #codeLab:has(.exActive:not([hidden])) .codeConsole{min-height:78px}
+ #mm-study #app #codeLab:has(.exActive:not([hidden])) .codeConsole:has(.stdin:not([hidden])){min-height:115px}
+ #mm-study #app #codeLab.folded .codeConsole{min-height:33px!important}
+}
+@media(max-width:410px){
+ body #mm-study #app.workspace .workhead:has(.bookmodes) .clockBtn{display:none}
+ #mm-study #app.workspace .workhead:has(.bookmodes) .end{display:none}
+ #mm-study #app.workspace .workhead:has(.bookmodes) .bookmodes{flex:1}
+ #mm-study #app.workspace .workhead:has(.bookmodes) .bookmodes button{min-width:0;flex:1}
+}
+
+#reader #paperpage[data-appearance=scan].fillWidth{scrollbar-gutter:stable;scrollbar-width:thin}
+#mm-study #app #codeLab .codeTabs .approveCode:disabled{opacity:1;color:#9bebd8;background:#223d50}
+.exZoom{margin-top:5px;max-width:100%;overflow-x:auto}
+.exZoom summary{font:600 12px/24px var(--ui);cursor:pointer;color:#205ebc}
+.exZoom .exClip{width:max(480px,100%);max-width:unset}
+
+.exFilters{display:flex;align-items:center;gap:8px;min-width:0}
+.exFilters label{display:flex;align-items:center;min-width:0;flex:1;background:#fff;border:1px solid #d5e0f0;border-radius:12px;padding:0 12px;color:#52729b;gap:9px}
+.exFilters label:focus-within{border-color:#3e77f5;box-shadow:0 0 0 3px #3071fb18}
+.exFilters label .ic{width:17px;flex-shrink:0}
+#mm-study #app .exFilters input{min-width:0;flex:1;padding:0;font:500 14px var(--ui);height:40px;background:transparent;border:0;box-shadow:none;outline:0}
+#mm-study #app .exFilters select{width:auto;border:1px solid #d5e0f0;background-color:white;color:#23436d;font:600 14px var(--ui);padding-left:12px;border-radius:12px;height:42px}
+.exNoResults{color:#506589;text-align:center;padding:20px}
+.exBooks [hidden]{display:none!important}
+#mm-study #app .exZoom summary{display:list-item;padding:4px 0;color:#215bb0}
+@media(max-width:520px){.exFilters label{padding:0 9px;gap:5px}#mm-study #app .exFilters input,#mm-study #app .exFilters select{font-size:13px}.exFilters label .ic{display:none}}
+
+#mm-study #app .exFilters label{display:flex;align-items:center;margin:0;gap:7px;line-height:1;height:42px}
+#mm-study #app .exFilters label input{margin:0;height:38px;line-height:normal}
+
+/* Native text selection overlays CodeMirror's custom selection layer on Windows. */
+#mm-study #app #codeLab .cm-content::selection,
+#mm-study #app #codeLab .cm-content *::selection{background:#305fa4!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#mm-study #app #codeLab .cm-selectionBackground{background:#365787!important}
+#mm-study #app #codeLab .cm-focused .cm-selectionBackground{background:#315fa1!important}
+#mm-study #app #codeLab .cm-activeLine{background:rgba(78,133,212,.14)}
+#mm-study #app #codeLab .cm-selectionMatch{background:#39647878;outline:1px solid #7996bb80}
+#mm-study #app #codeLab .exActive{background:#1b2e49;color:#e3ecf9;min-height:74px;padding:8px 14px 12px;border-bottom:1px solid #334661;scrollbar-color:#405472 transparent;scrollbar-width:thin}
+#mm-study #app #codeLab .exActive.onlyStrip{min-height:44px;padding-block:7px;overflow:hidden}
+#mm-study #app #codeLab .exStrip{gap:4px}
+#mm-study #app #codeLab .exStrip button{height:29px;min-width:28px;padding:5px 7px;background:transparent;color:#bbd1f1;border-radius:7px;box-shadow:none;border:0;gap:6px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+#mm-study #app #codeLab .exStrip button:hover,#mm-study #app #codeLab .exStrip .showSource[aria-pressed=true]{background:#344f76;color:white}
+#mm-study #app #codeLab .exStrip .exChoose{background:#274364;color:#b1d9ff}
+#mm-study #app #codeLab .exStrip button:focus:not(:focus-visible){outline:none;box-shadow:none}
+#mm-study #app #codeLab .exStrip button:focus-visible{outline:2px solid #78b9ff;outline-offset:1px}
+#mm-study #app #codeLab .exCondition{font:500 16px/1.53 var(--ui);color:#eaf1ff;margin:8px 4px 0;padding-left:12px;border-left:3px solid #69d6be;letter-spacing:normal}
+#mm-study #app #codeLab .exCondition .exClip{border-radius:7px;background:white;margin:4px 0}
+#mm-study #app #codeLab .codeConsole .replayCode{color:#94caff;font-size:12px}
+#mm-study #app #codeLab .codeConsole .runState{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exBody pre:has(+.exOutput){border-radius:12px 12px 0 0;margin-bottom:0}
+.exOutput{padding:12px 18px 17px;border-top:1px solid #304767;background:#101c30;color:#95efcf;border-radius:0 0 12px 12px;user-select:text;margin-bottom:14px}
+.exOutput b{display:flex;align-items:center;gap:7px;color:#b2c9e6;font-size:13px;font-weight:600}
+.exOutput samp{display:block;font:15px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto;margin-top:8px}
+@container lab (width<520px){
+ #mm-study #app #codeLab .codeConsole .replayCode span{display:none}
+ #mm-study #app #codeLab .exActive{padding:6px 8px 9px;min-height:67px}
+ #mm-study #app #codeLab .exCondition{font-size:14px;padding-left:9px;margin:6px 0 0}
+ #mm-study #app #codeLab .exStrip{gap:2px}
+ #mm-study #app #codeLab .exStrip button{padding-inline:5px}
+}
+@container lab (width<330px){
+ #mm-study #app #codeLab .exStrip .exChoose .ic:first-child{display:none}
+ #mm-study #app #codeLab .exStrip .exChoose{font-size:11px}
+ #mm-study #app #codeLab .exStrip button{min-width:24px;padding-inline:3px}
+}

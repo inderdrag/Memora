@@ -1,0 +1,298 @@
+/* Lake · light, painted terrain and a small set of moving layers. */
+:root{--ease-lake:cubic-bezier(.16,1,.3,1);--lake-blue:#1757ce}
+body #mm-study #app.journal{--mf-line:#e2eaf4;--mf-rail:#f5f9ff;--mf-soft:#4a6481}
+body #mm-study #app.journal[data-route=home] .pageContent{max-width:1032px;container:home / inline-size}
+body #mm-study #app.journal .pageTop .heading{font-weight:780;letter-spacing:-.036em}
+body #mm-study #app.journal .feature.mf-today{--mist:#eaf5ff;--title:#102d56;--subtitle:#344f72;border-radius:22px;background:var(--mist);margin:0;animation:none;box-shadow:none}
+body #mm-study #app.journal .feature[data-sky=dusk]{--mist:#f7edef;--title:#2b3159;--subtitle:#594e70}
+body #mm-study #app.journal .feature[data-sky=night]{--mist:#0f2144;--title:#f8fbff;--subtitle:#c8daf6}
+.feature .panorama{position:absolute;overflow:hidden;inset:0;z-index:-1;pointer-events:none}
+.panorama .shore{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:3}
+.panorama .shore>img,.panorama .shore>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panorama:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--mist) 2%,color-mix(in srgb,var(--mist) 97%,transparent) 22%,color-mix(in srgb,var(--mist) 82%,transparent) 37%,transparent 65%)}
+.feature[data-sky=night] .panorama:after{background:linear-gradient(90deg,#0f2144 3%,#11264cdc 31%,#122b577d 44%,transparent 60%)}
+body #mm-study #app.journal .feature .resume{position:relative;min-height:clamp(236px,31cqi,320px);width:54%;padding:28px clamp(26px,4cqi,44px);padding-right:0}
+body #mm-study #app.journal .feature .resume:before{display:none}
+body #mm-study #app.journal .feature .resume .big{margin:0;max-width:100%;font-size:clamp(26px,3.36cqi,34px);line-height:1.19;color:var(--title);text-wrap:balance;letter-spacing:-.032em}
+body #mm-study #app.journal .feature .resume small{color:var(--subtitle);font-size:14px;font-weight:595;margin-top:12px}
+#mm-study #app.journal .feature .resume .mf-actions{margin-top:25px}
+body #mm-study #app.journal .feature .resume button{margin:0;min-height:44px;font-weight:730;background:#1358d0;border-radius:12px;color:#fff;padding-inline:19px;box-shadow:0 4px 10px #0e439123}
+body #mm-study #app.journal .feature[data-sky=night] .resume button{background:#eef6ff;color:#113e87;box-shadow:0 4px 14px #08153638}
+.feature .keel{transform-origin:0 0}
+.feature .nightSparks,.feature[data-sky=night] .skimmers{display:none}
+.feature[data-sky=night] .nightSparks{display:block}
+.shimmer{opacity:.68}
+#mm-study #app.journal[data-route=home] .launchers{display:flex;gap:22px;align-items:stretch;margin:18px 0 0;border-bottom:1px solid var(--mf-line);padding:4px 0 21px}
+body #mm-study #app.journal[data-route=home] .launchers .mf-entry{flex:1;min-width:0;gap:17px;display:flex;align-items:center;padding:11px 16px 11px 8px;min-height:89px;background:transparent;border:none;border-radius:14px;color:#163456}
+body #mm-study #app.journal[data-route=home] .launchers .mf-entry:hover{background:#f1f7fe}
+body #mm-study #app.journal[data-route=home] .launchers .mf-entry:last-child:hover{background:#f0faf8}
+body #mm-study #app.journal .launchers .mf-entry>span{font-size:17px;font-weight:740;letter-spacing:-.02em}
+body #mm-study #app.journal .launchers .mf-entry>span>small{font-size:13px;font-weight:560;margin-top:6px;color:#4f6782}
+body #mm-study #app.journal .launchers .mf-entry>svg:last-child{margin-left:auto;color:#59759b}
+body #mm-study #app.journal .launchers .studyArt{height:auto;width:74px;min-width:0;flex:none;filter:drop-shadow(0 3px 3px #1c3e6e1d)}
+#mm-study #app.journal[data-route=home] .continueList{margin-top:24px;padding-bottom:18px}
+#mm-study #app.journal[data-route=home] .continueList h2{color:#122e51;font-size:21px;letter-spacing:-.022em}
+#mm-study #app.journal[data-route=home] .quickReturn{gap:15px;min-width:0;border-radius:12px;padding:10px 12px 10px 2px}
+#mm-study #app.journal[data-route=home] .quickReturn>svg{box-sizing:border-box!important;flex:none;width:40px;height:40px;background:#edf3ff;color:#345fbb;padding:10px;margin:0;border-radius:12px}
+#mm-study #app.journal[data-route=home] .quickReturn.quickBook>svg{background:#e5f6f5;color:#187670}
+#mm-study #app.journal[data-route=home] .quickReturn.quickNote>svg{background:#f2effe;color:#6b50b1}
+#mm-study #app.journal[data-route=home] .quickReturn:hover{background:#f4f8ff}
+@container home (width < 790px){
+ body #mm-study #app.journal .feature .resume{width:53%;padding:25px 0 25px 27px;min-height:235px}
+ body #mm-study #app.journal .feature .resume .big{font-size:25px}
+ .panorama .shore{right:-66px}
+ .panorama:after{background:linear-gradient(90deg,var(--mist) 4%,color-mix(in srgb,var(--mist) 86%,transparent) 38%,transparent 67%)}
+ #mm-study #app.journal[data-route=home] .launchers{gap:10px}
+ body #mm-study #app.journal[data-route=home] .launchers .mf-entry{padding:10px 5px;gap:8px}
+ body #mm-study #app.journal .launchers .mf-entry>span{font-size:15px}
+ body #mm-study #app.journal .launchers .studyArt{width:56px}
+}
+@container home (width < 645px){
+ body #mm-study #app.journal .feature.mf-today{border-radius:18px}
+ body #mm-study #app.journal .feature .resume{width:70%;padding:22px 0 28px 21px;min-height:222px;justify-content:center}
+ body #mm-study #app.journal .feature .resume .big{font-size:clamp(21px,5.6cqi,25px);max-width:100%}
+ body #mm-study #app.journal .feature .resume small{font-size:12px;margin:8px 0 0;max-width:95%}
+ #mm-study #app.journal .feature .resume .mf-actions{margin-top:20px}
+ body #mm-study #app.journal .feature .resume button{padding-inline:13px;font-size:13px;min-height:40px;gap:8px}
+ .panorama .shore{height:100%;right:calc(26cqi - 227px)}
+ .panorama:after,.feature[data-sky=night] .panorama:after{background:linear-gradient(90deg,var(--mist),color-mix(in srgb,var(--mist) 82%,transparent) 41%,transparent 83%)}
+ #mm-study #app.journal[data-route=home] .launchers{display:block;margin-top:9px;padding-bottom:9px}
+ body #mm-study #app.journal[data-route=home] .launchers .mf-entry{width:100%;padding:7px 3px 7px 0;gap:13px;min-height:74px}
+ body #mm-study #app.journal .launchers .mf-entry>span>small{font-size:12.5px;margin-top:4px}
+ #mm-study #app.journal[data-route=home] .continueList{margin-top:17px}
+ #mm-study #app.journal[data-route=home] .continueList h2{font-size:18px}
+ #mm-study #app.journal[data-route=home] .quickReturn{padding:9px 0;gap:12px}
+ #mm-study #app.journal[data-route=home] .quickReturn span{font-size:14px}
+}
+@container home (width < 466px){
+ .panorama .traveller{transform:translateX(59px);--start-sail:37px;--end-sail:59px}
+ .panorama .shore{height:195px;right:calc(21cqi - 203px);top:auto;bottom:0}
+ .panorama:after,.feature[data-sky=night] .panorama:after{background:linear-gradient(180deg,var(--mist) 0%,color-mix(in srgb,var(--mist) 95%,transparent) calc(100% - 194px),transparent calc(100% - 149px)),linear-gradient(102deg,var(--mist) 1%,color-mix(in srgb,var(--mist) 89%,transparent) 38%,color-mix(in srgb,var(--mist) 69%,transparent) 57%,transparent 82%)}
+ body #mm-study #app.journal .feature .resume{width:73%;padding:21px 0 33px 17px}
+}
+@container home (width < 319px){
+ body #mm-study #app.journal .feature .resume button svg{display:none}
+}
+@container home (width < 327px){
+ body #mm-study #app.journal .feature .resume{width:74%;padding-left:14px}
+ body #mm-study #app.journal .feature .resume button{font-size:12px;padding-inline:10px}
+ body #mm-study #app.journal .feature .resume .big{font-size:20px}
+}
+
+body #mm-study #app.journal .feature .resume .big{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;overflow:hidden;padding-bottom:.06em}
+body #mm-study #app.journal .feature .resume small{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;line-height:1.45}
+body #mm-study #app.journal .panel nav button .label{flex:1;text-align:left}
+/* Use one continuous view of the shore below Settings, independent of the selected page. */
+body #mm-study #app.journal .panel .sideScene{
+ position:relative;flex:0 1 156px;align-self:stretch;width:auto;height:auto;min-height:0;max-height:156px;
+ margin:0;pointer-events:none;overflow:hidden;
+ background:var(--side-scene,url(shore-day.webp)) 88% 55% / cover no-repeat;
+ mask-image:linear-gradient(to bottom,transparent 0%,#0002 5%,#000b 19%,#000 34%);
+}
+.panel .sideScene[data-sky=night]{--side-scene:url(shore-night.webp)}
+.panel .sideScene[data-sky=dusk]{--side-scene:url(shore-dusk.webp)}
+/* Leave the last row visible at laptop heights without scrolling the whole rail. */
+@media(min-width:861px) and (min-height:716px) and (max-height:819px){
+ body #mm-study #app.journal .panel nav{gap:clamp(2px,2vh - 12.4px,4px)}
+ body #mm-study #app.journal .panel nav button{padding-block:7px;min-height:clamp(35px,5vh - 1px,40px)}
+}
+body #mm-study #app.journal .panel nav button[aria-current],body.mobile #mm-study #app.journal .phoneDock button.on{transition:none}
+body #mm-study #app.journal .resource .line .rowText strong{font-weight:710;letter-spacing:-.009em}
+body #mm-study #app.journal .resource{border-color:var(--mf-line)}
+body #mm-study #app.journal .resource:is(:hover,:focus-within){background-color:#f4f8ff}
+body #mm-study #app.journal .resource .line .meta{color:#56708d}
+body #mm-study #app.journal .mf-review{position:relative;background:linear-gradient(160deg,#f3f8ff 0%,#fbfdff 56%,#edf6ff 100%);border:1px solid #dfeaf9;box-shadow:0 6px 0 -2px #e6f0ff,0 11px 0 -4px #f3f7fd;margin-bottom:16px}
+body #mm-study #app.journal .mf-review:has(.answers) p{color:#164d95;font-size:17px}
+body #mm-study #app.journal .mf-review .mf-dotrow i{border-radius:8px}
+body #mm-study #app.journal .volume{perspective:1050px}
+body #mm-study #app.journal .volume strong{font-weight:710;line-height:1.29;letter-spacing:-.01em}
+body #mm-study #app.journal .volume .jacket{isolation:isolate;transform-origin:20% 75%}
+.volume .jacket::after{content:'';position:absolute;bottom:0;pointer-events:none;width:var(--binding-w,100%);height:var(--binding-h,96%);border-radius:4px;
+ background:linear-gradient(90deg,#030e244f 0%,#fbffff24 1.5%,transparent 3.2%,#0002 4.1%,#fff2 5.2%,transparent 6.8%),linear-gradient(116deg,transparent 30%,#ffffff19 49%,transparent 56%) 100% 0 / 260% 100% no-repeat;
+ box-shadow:inset 0 1px 1px #ffffff38,inset 0 -1px 2px #1228491c,0 3px 0 -1px #f5f4ee,0 4px 0 -1px #b4bcc7,0 6px 0 -2px #f5f4ee,0 7px 0 -2px #29446388,0 10px 15px -6px #19396442}
+.volume .jacket .bound{background:linear-gradient(152deg,#285f96,#173560 86%);text-wrap:balance;padding:18% 9% 9% 12%;font-family:Literata,Georgia,serif}
+.shelfBook:nth-child(3n+2) .bound{background:linear-gradient(152deg,#2c807e,#134649)}
+.shelfBook:nth-child(3n) .bound{background:linear-gradient(152deg,#87666f,#4a3348)}
+.volume .jacket img{filter:none}
+body #mm-study #app.workspace .tools button.active{background:#185bd0;color:white;box-shadow:inset 0 1px 0 #ffffff35,0 2px 6px #1651a733}
+body #mm-study #app.journal .feature .resume button:hover{filter:brightness(1.09)}
+@keyframes tabJourney{from{transform:translate(var(--from-x),var(--from-y));opacity:.48}to{transform:none;opacity:1}}
+@keyframes voyage{from{transform:translateX(var(--start-sail,-54px))}to{transform:translateX(var(--end-sail,0px))}}
+@keyframes swell{0%,100%{transform:none}30%{transform:translateY(-2px) rotate(1.75deg)}75%{transform:translateY(1px) rotate(-1deg)}}
+@keyframes sunTrack{0%,100%{opacity:.68}50%{transform:translateX(7px);opacity:.28}}
+@keyframes diamonds{0%,100%{opacity:1}50%{opacity:.08}}
+@keyframes glide{0%{transform:translate(-66px,12px)}55%{transform:translate(-27px,-4px)}100%{transform:none}}
+@keyframes unfold{from{opacity:.2;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes nibDraw{0%,100%{transform:none}35%{transform:translate(-3px,-6px) rotate(4deg)}75%{transform:translate(5px,-3px)}}
+@keyframes chooseTool{from{transform:scale(.81) rotate(-9deg)}60%{transform:scale(1.08)}to{transform:none}}
+@keyframes inkFade{from{opacity:.42}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .traveller{animation:voyage 5.8s cubic-bezier(.28,.65,.41,1)}
+ .feature .keel{animation:swell 2.9s ease-in-out 2}
+ .feature .shimmer{animation:sunTrack 2.5s ease-in-out 2}
+ .feature .glints,.feature .nightSparks{animation:diamonds 1.76s ease-in-out 3}
+ .feature .glints.alt,.feature .nightSparks{animation-delay:-.86s}
+ .feature .shimmer.alt{animation-delay:-1.25s;animation-direction:reverse}
+ .feature .skimmers{animation:glide 5.2s ease-out}
+ .panorama.still *{animation-play-state:paused!important}
+ body #mm-study #app.journal .panel nav button.tabArriving,body.mobile #mm-study #app.journal .phoneDock button.tabArriving{isolation:isolate;position:relative;background:transparent;transition:none}
+ .tabArriving::before{content:'';position:absolute;inset:0;z-index:-1;background:#dfecff;border-radius:inherit;pointer-events:none;animation:tabJourney .26s var(--ease-lake)}
+ .phoneDock .tabArriving::before{background:#edf4ff}
+ .workspace .tools button.active svg{animation:chooseTool .26s var(--ease-lake)}
+ .mf-review:has(.answers)>p,.mf-review .answers,dialog[open]>form{animation:unfold .25s var(--ease-lake)}
+ .mf-review:not(:has(.answers))>h2,#codeLab{animation:inkFade .19s ease-out}
+ .studyArt :is(.backLeaf,.frontLeaf){transform-box:fill-box;transform-origin:50% 83%;transition:rotate .38s var(--ease-lake),translate .38s var(--ease-lake)}
+ .feature .resume button svg,.launchers .mf-entry>svg:last-child,.quickReturn svg,.resource .line>:first-child{transition:transform .32s var(--ease-lake)}
+ body #mm-study #app.journal .volume .jacket{transition:transform .39s var(--ease-lake)}
+ .volume .jacket::after{transition:background-position .62s cubic-bezier(.25,.5,.5,1)}
+ #mm-study #app #codeLab .startCode.running svg{animation:chooseTool .24s var(--ease-lake)}
+ @media(hover:hover) and (pointer:fine){
+  .feature .resume button:hover svg,.launchers .mf-entry:hover>svg:last-child{transform:translateX(4px)}
+  .launchers .mf-entry:hover .frontLeaf{rotate:9deg;translate:2px -3px}
+  .launchers .mf-entry:hover .backLeaf{rotate:-7deg}
+  .launchers .mf-entry:hover .penNib{animation:nibDraw .48s ease-in-out}
+  .quickReturn:hover svg,.resource .line:hover>:first-child:not(.rowText){transform:translateY(-2px) rotate(-4deg)}
+  body #mm-study #app.journal .volume:is(:hover,:focus-visible) .jacket{transform:translateY(-5px) rotateY(-7deg) rotateZ(-.7deg)}
+  .volume:is(:hover,:focus-visible) .jacket::after{background-position:0 0,0 0}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #mm-study #app *,#mm-study #app *::before,#mm-study #app *::after,dialog[open],dialog[open]>*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}
+ body #mm-study #app.journal .volume:hover .jacket{transform:none}
+}
+
+.feature .placeInBook{white-space:nowrap}
+@container home (width < 380px){
+ body #mm-study #app.journal .feature .resume small:has(.placeInBook){font-size:11.5px;max-width:100%}
+}
+@container home (width < 320px){
+ body #mm-study #app.journal .feature .resume small:has(.placeInBook){text-wrap:balance}
+}
+@container home (width >= 466px) and (width < 645px){
+ .panorama .shore{height:222px;top:auto;bottom:0;right:calc(24cqi - 249px)}
+ .panorama:after,.feature[data-sky=night] .panorama:after{background:linear-gradient(180deg,var(--mist) calc(100% - 222px),transparent calc(100% - 183px)),linear-gradient(98deg,var(--mist),color-mix(in srgb,var(--mist) 83%,transparent) 47%,transparent 84%)}
+ body #mm-study #app.journal .feature .resume{width:63%}
+}
+/* Editor surfaces remain still while the command and console indicate the run state. */
+body #mm-study #app.workspace #codeLab{box-shadow:0 6px 18px -8px #12244345;border-color:#1b3350}
+body #mm-study #app #codeLab>header{background:linear-gradient(108deg,#203954,#192c47 59%,#1a3248);border-bottom-color:#324b66}
+body #mm-study #app #codeLab .langSelect select{background:#152941;box-shadow:inset 0 0 0 1px #91bde935}
+body #mm-study #app #codeLab .langSelect select:hover{background:#2c4664}
+#codeLab .langSelect[data-lang]>.ic:first-child{display:none}
+#codeLab .langSelect::before{content:'';position:absolute;left:8px;width:17px;height:17px;border-radius:4px;display:grid;place-items:center;pointer-events:none;color:#142747;font:800 11px/1 var(--ui)}
+#codeLab .langSelect[data-lang=py]::before{background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2375c6ff' d='M6 3.8Q6 1 11.6 1T17 3.8V9Q17 11.4 14 11.4H9Q5 11.4 5 16V17H3Q1 17 1 12T3 7H12V6H6Z'/%3E%3Ccircle cx='9.2' cy='3.7' r='1.1' fill='%23152941'/%3E%3Cg transform='rotate(180 12 12)'%3E%3Cpath fill='%23ffdb61' d='M6 3.8Q6 1 11.6 1T17 3.8V9Q17 11.4 14 11.4H9Q5 11.4 5 16V17H3Q1 17 1 12T3 7H12V6H6Z'/%3E%3Ccircle cx='9.2' cy='3.7' r='1.1' fill='%23152941'/%3E%3C/g%3E%3C/svg%3E")}
+#codeLab .langSelect[data-lang=js]::before{content:'JS';background:#ffde61}
+#codeLab .langSelect[data-lang=ts]::before{content:'TS';background:#86c9ff}
+#codeLab .langSelect[data-lang=sql]::before{background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%2379e3ce' fill='none' stroke-width='2'%3E%3Cellipse cx='12' cy='5' rx='8.5' ry='3.4'/%3E%3Cpath d='M3.5 5v14c0 4.5 17 4.5 17 0V5M3.5 12c0 4.5 17 4.5 17 0'/%3E%3C/g%3E%3C/svg%3E")}
+body #mm-study #app #codeLab .exActive{background:linear-gradient(115deg,#1d3650,#1a2c46)}
+body #mm-study #app #codeLab .exStrip .exChoose{background:#315270;color:#d5ecff}
+body #mm-study #app #codeLab .codeTabs strong{background:#1b304a;border-bottom-color:#87cafa;border-radius:7px 7px 0 0;margin-top:4px;padding-top:1px}
+body #mm-study #app #codeLab .cm-lineNumbers .cm-activeLineGutter{box-shadow:inset 2px 0 #85c9ff;color:#e3f3ff}
+body #mm-study #app #codeLab button.startCode:not(.running){background:linear-gradient(110deg,#83efd3,#57ddba);box-shadow:inset 0 1px #d2fff5a8,0 3px 8px #0f232a44}
+body #mm-study #app #codeLab button.startCode:not(.running):hover{background:#98f5d9}
+body #mm-study #app #codeLab button.startCode.running .ic{color:#421622}
+body #mm-study #app #codeLab .codeConsole>header{background:#14243c}
+#codeLab .codeConsole .runState:not(:empty)::before{content:'';display:inline-block;border-radius:50%;width:6px;height:6px;margin:0 6px 1px 0;background:currentColor}
+#codeLab .codeConsole:has(.stdin:not([hidden])) .runState{color:#ffda8e}
+#codeLab .codeConsole .stdin:focus-within{border-color:#84bbff;box-shadow:0 0 0 2px #4c9dff23}
+#codeLab .codeConsole:has(.runState.ok)>header{box-shadow:inset 2px 0 #76debf}
+#codeLab .codeConsole:has(.runState.failed)>header{box-shadow:inset 2px 0 #ffacaa}
+#codeLab .codeConsole:has(.stdin:not([hidden]))>header{box-shadow:inset 2px 0 #ffda8e}
+@container lab (width < 465px){
+ #codeLab .codeConsole .runState:not(:empty)::before{display:none}
+}
+@keyframes report{from{transform:translateY(3px);opacity:.2}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #codeLab .codeConsole .runState:is(.ok,.failed),#codeLab .codeConsole:has(.stdin:not([hidden])) .runState{animation:report .26s var(--ease-lake)}
+ #codeLab .langSelect::before{animation:chooseTool .28s var(--ease-lake)}
+ #codeLab .exCondition{animation:inkFade .18s ease-out}
+ #codeLab .startCode .ic{transition:transform .23s var(--ease-lake)}
+ #codeLab .startCode:not(.running):hover .ic{transform:translateX(1px) scale(1.09)}
+ #codeLab .startCode.running{animation:inkFade .22s ease-out}
+}
+
+
+/* Covers without an uploaded image use the same local artwork as the journal. */
+.volume .jacket .bound{
+ --cover:#132d50;--land:url(shore-night.webp);
+ container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;
+ background:var(--cover);isolation:isolate;text-align:left;overflow:hidden;
+ padding:13% 8% 0 12%;border-radius:4px;box-shadow:none;
+}
+.shelfBook:nth-child(3n+2) .jacket .bound{--cover:#115057;--land:url(shore-day.webp)}
+.shelfBook:nth-child(3n) .jacket .bound{--cover:#522d48;--land:url(shore-dusk.webp)}
+.volume .bound[hidden]{display:none}
+.volume .jacket .bound::after{content:'';position:absolute;inset:auto 0 0;height:48%;z-index:-1;background:linear-gradient(to bottom,var(--cover),transparent 58%),var(--land) 87% center/cover}
+.volume .jacket .bound::before{content:'';position:absolute;inset:5px 5px 5px 9%;border:1px solid #fff4;pointer-events:none}
+.volume .bound .coverTitle{font:550 clamp(13px,12cqi,23px)/1.22 "Literata Variable",Georgia,serif;color:white;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+body #mm-study #app.journal .volume .position{font-variant-numeric:tabular-nums;color:#1856bb}
+body #mm-study #app.journal .shelfActions select{font-weight:620}
+body #mm-study #app .sheetRetry{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:9;background:#155ad6;color:white;font-weight:700;padding:12px 18px;white-space:nowrap;box-shadow:0 6px 20px #10336822}
+body #mm-study #app.journal .timeStats .timeHero strong{font-size:clamp(22px,3.8cqi,31px);color:#15385d}
+.timeStats .usageLine i{width:26px;height:26px;justify-content:center;align-items:center;border-radius:8px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.timeStats .usageLine i svg{width:16px;height:16px}
+.timeStats .usageLine strong,.timeStats .dayLog b{font-variant-numeric:tabular-nums}
+.timeStats .usageStack{height:10px;border-radius:6px;gap:3px}
+.timeStats .usageStack i{border-radius:2px}
+.timeStats .dayLog li i{box-shadow:0 0 0 4px #f4f8ff}
+.timeStats .usageDay[aria-pressed=true] .pointArea::after{content:'';position:absolute;left:8%;width:84%;inset-block:0;pointer-events:none;border-radius:14px;background:linear-gradient(#3a90f000,#3a90f00c)}
+.timeStats .usageDay .usageNode{z-index:1}
+@container (width < 490px){
+ .timeStats .dayLog li{display:grid;grid-template-columns:9px minmax(0,1fr) max-content;gap:0 10px;min-height:51px}
+ .timeStats .dayLog li i{grid-row:1/3;align-self:center}
+ .timeStats .dayLog li>span{grid-column:2;align-self:end;font-weight:650;overflow-wrap:anywhere}
+ .timeStats .dayLog li>time{grid-column:2;grid-row:2;align-self:start;margin-top:3px}
+ .timeStats .dayLog li>b{grid-column:3;grid-row:1/3}
+ .timeStats .usageNode small{font-size:clamp(8px,2.7cqi,11px);font-variant-numeric:tabular-nums}
+}
+/* Distinguish the editable code, the current file, and the terminal at a glance. */
+#codeLab{--language:#91caff;--run:#76e3c2}
+#codeLab:has(.langSelect[data-lang="py"]){--language:#ffdb78}
+#codeLab:has(.langSelect[data-lang="js"]){--language:#ffea78}
+#codeLab:has(.langSelect[data-lang="sql"]){--language:#75ddcd}
+body #mm-study #app #codeLab .codeTabs strong{border-bottom-color:var(--language);padding-inline:10px;border-radius:8px 8px 0 0;background:#213551}
+body #mm-study #app #codeLab .codeTabs select{background:#203653;border:1px solid #355273;color:#e3efff}
+body #mm-study #app #codeLab .codeTabs select option{background:#14263e}
+body #mm-study #app #codeLab .codeTabs .where{font-variant-numeric:tabular-nums;color:#b5cce6}
+body #mm-study #app #codeLab .consoleGrip{display:flex;align-items:center;justify-content:center;background:linear-gradient(#152238 40%,#334968 41% 52%,#14243c 53%);height:10px;outline:none}
+#codeLab .consoleGrip:before{content:'';height:4px;width:42px;border-radius:10px;background:#557094;box-shadow:0 0 0 2px #152238}
+#codeLab .consoleGrip:is(:focus-visible,:hover,:active):before{background:#8acbff;width:59px}
+body #mm-study #app #codeLab .consoleGrip:focus-visible{box-shadow:inset 0 0 0 1px #78beff}
+#codeLab .codeConsole>header>b{font-weight:680;letter-spacing:.005em;color:#e5efff}
+#codeLab .codeConsole>header>.ic{color:#8edfc8}
+#codeLab .codeSave{font-weight:650;letter-spacing:.01em}
+#codeLab .codeSave.failed{color:#ffb5ad}
+#codeLab .log{padding-block:9px 14px;line-height:1.55}
+#codeLab .log .problem{font-family:var(--ui);font-weight:650;font-size:14px;line-height:1.65}
+#codeLab .log .trace{color:#e8b6b9}
+#codeLab .codeConsole .stdin{border-color:#5891b2}
+body #mm-study #app #codeLab .stdin .sendLine{background:var(--run);color:#092e34;font-weight:760}
+body #mm-study #app #codeLab footer{font-variant-numeric:tabular-nums;color:#bdcfe5;font-size:12px}
+#codeLab .codeTabs .approveCode:disabled{cursor:default}
+body #mm-study #app #codeLab :is(.codeTabs,header,.stdin) :is(button,select):focus-visible{outline:2px solid #91cdff;outline-offset:1px}
+@container lab (min-width:680px){
+ #mm-study #app #codeLab .startCode:not(.running)::after{content:'Ctrl ↵';font:650 11px/1.35 var(--ui);color:#143e41;box-shadow:inset 0 0 0 1px #18584c47;border-radius:5px;padding:2px 4px;margin-left:4px}
+}
+@container lab (width < 540px){
+ body #mm-study #app #codeLab footer{font-size:11px;gap:5px;padding-inline:9px}
+ #codeLab .codeShortcut{display:none}
+ #codeLab .codeSave,.pos{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body #mm-study #app #codeLab .codeTabs strong{padding-inline:6px}
+}
+@container lab (width < 365px){
+ body #mm-study #app #codeLab .codeTabs{gap:2px}
+ body #mm-study #app #codeLab .codeTabs select{max-width:73px}
+ #mm-study #app #codeLab .codeTabs:has(select:not([hidden])) .hintCode{display:none}
+ body #mm-study #app #codeLab .codeConsole header{gap:3px;padding-inline:7px}
+}
+@keyframes revealUsage{from{transform:scaleX(.2);opacity:.2}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .timeStats .usageStack{transform-origin:left center;animation:revealUsage .35s var(--ease-lake)}
+ .timeStats .usageDay[aria-pressed=true] .shortDate{animation:unfold .2s var(--ease-lake)}
+ .timeStats .dayLog li{animation:inkFade .22s ease-out}
+ #codeLab .consoleGrip:before{transition:width .18s ease-out,background-color .18s ease-out}
+ #codeLab .cm-tooltip-autocomplete{animation:inkFade .12s ease-out}
+ .journal .mf-entry,.journal .resource{transition:background-color .15s ease-out}
+ .journal .mf-review .answers button,.journal .pageTop :is(.primary,.mf-primary),.workspace .tools button,#codeLab .startCode{transition:box-shadow .16s ease,background-color .16s ease,scale .14s var(--ease-lake)}
+ .journal .mf-review .answers button:active,.journal .pageTop :is(.primary,.mf-primary):active,.workspace .tools button:active,#codeLab .startCode:active{scale:.966}
+}

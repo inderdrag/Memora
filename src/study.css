@@ -1,0 +1,81 @@
+#mm-study .mm .panel button{flex-shrink:0}
+#mm-study .mm .studyHero{isolation:isolate;position:relative;overflow:hidden;background:#e8f3ff;color:#122c51;border-radius:18px;padding:30px 4%}
+.studyHero>div{max-width:62%}
+.studyHero small,.chapter>span:first-child,.practice small{font-size:11px;font-weight:700;color:#235ace;letter-spacing:1.4px}
+.studyHero h2{margin:10px 0 6px;font-size:clamp(22px,3cqw,31px);line-height:1.15;letter-spacing:-.8px}
+.studyHero p{max-width:395px;line-height:1.55;color:#334e70;margin:10px 0 24px;font-size:15px}
+.studyHero .bar{flex-wrap:wrap}
+#mm-study .studyHero .secondary{background:#fff;color:var(--a);padding:9px 14px}
+#mm-study .studyHero .secondary:hover{background:#f1f6ff}
+#mm-study .mm .lessonRow>.ic,.autoCard>.ic{color:var(--a);width:23px;height:23px}
+#mm-study .mm .lessonRow .time{max-width:35%;white-space:normal;text-align:right}
+#mm-study .mm .lessonBar{flex-wrap:wrap;margin-bottom:18px}
+#mm-study .mm .lessonBar button{color:var(--a)}
+#mm-study .workspace .workhead [data-go=analyze]{white-space:nowrap}
+#mm-study .workspace .workhead button{flex-shrink:0}
+@media(max-width:1140px){#mm-study .workspace .workhead .label{display:none}}
+@media(max-width:830px){.studyHero>div{max-width:100%}#mm-study .mm .studyHero .art{opacity:.25}#mm-study .workspace .workhead{gap:3px}}
+dialog:has(#photos),dialog:has(textarea[name=steps]),dialog:has(.toggle){width:min(540px,94vw)}
+dialog:has(#original){width:95vw}#original{max-width:100%;margin:auto;max-height:75vh}
+dialog .toggle{display:flex;align-items:center;gap:10px;font-size:15px}
+.toggle input{width:18px;height:18px;accent-color:#235ace;margin:0}
+#recording{position:fixed;bottom:54px;right:16px;z-index:15;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;border-radius:14px;padding:7px 8px 7px 16px;color:white;background:#122e54;box-shadow:0 5px 28px #182d5030}
+#recording.warn{background:#843910}
+#recording time{font-variant-numeric:tabular-nums}
+#recording i{width:10px;height:10px;background:#ff665f;border-radius:50%;box-shadow:0 0 0 4px #ff665f26}
+#recording button{background:#fff;color:#b32f46;font-weight:600;padding:6px 10px}
+#recording .ic{fill:currentColor;width:12px}
+#mm-study:has(+ #recording:not([hidden])) .body{padding-bottom:120px}
+.liveSession,.statusCard{padding:22px 26px;margin:14px 0;background:#f1f6fc;border-radius:16px;color:#22446f}
+.liveSession h3{margin:0;font-size:21px}
+.liveSession textarea{resize:vertical;padding:16px;width:100%;min-height:110px;border:1px solid #d6e0ed;border-radius:12px;display:block;margin-top:10px;user-select:text}
+#monitor,#playback{width:100%;max-height:52vh;border-radius:12px;background:#172a42;display:block;margin-bottom:12px}
+.summary{max-width:900px;margin:auto;user-select:text;font-size:16px;line-height:1.63;padding-bottom:28px}
+.summary .muted{color:#5e6e82;font-size:13px}
+.summary h2{font-size:26px;letter-spacing:-.65px;line-height:1.2;margin:9px 0}
+.summary .lead{margin:12px 0 18px;color:#294567;font-size:17px}
+.summary .topic{border-top:1px solid var(--rule);padding:20px 0 10px}
+.summary .equations{display:flex;align-items:center;justify-content:space-evenly;gap:20px;flex-wrap:wrap;margin:18px 0;border-radius:14px;background:linear-gradient(115deg,#eef5ff,#f3f8ff);padding:12px 20px;color:#154b9c}
+.equations>div{overflow:auto;max-width:100%}.summary .katex-display{margin:8px 0;font-size:19px}
+.summary ol{padding-left:24px}.summary li{padding:3px 0 5px 6px}.summary li::marker{font-weight:600;color:var(--a)}
+.graph{margin:22px auto;max-width:660px;border:1px solid var(--rule);padding:18px;border-radius:16px}
+.graph figcaption{text-align:center;font-size:16px;color:#164a98;font-weight:600}
+.graph svg{width:100%;display:block}
+.summary .codeBlock{border-radius:15px;background:#101b2b;color:#dde8ff;overflow:hidden;margin:18px 0}
+.codeBlock .bar{padding:7px 14px;color:#aac9f9;font-size:14px;border-bottom:1px solid #344153}
+#mm-study .mm .codeBlock button:hover{background:#284571}
+.summary pre{margin:0;font:15px/1.6 Consolas,monospace;overflow:auto;tab-size:4}
+.summary code.hljs{background:none;padding:20px}
+.summary .caution{border-left:3px solid #e7a43e;background:#fff7e9;color:#82541c;padding:10px 14px;font-size:14px}
+#mm-study .mm .summary .stamp{color:#235ace;font:13px Consolas,monospace;background:#eef4fe;min-height:24px}
+.autoCard{border-top:1px solid var(--rule);font-size:15px;padding:10px 0}
+.autoCard details{flex:1;min-width:0}.summary summary{cursor:pointer;font-weight:550}
+.summary details p,.summary .practice p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.summary .practice{background:#f4f7fb;border-radius:16px;padding:18px 22px;margin:12px 0}
+.practice summary{font-size:14px;color:var(--a)}
+.source{border-top:1px solid var(--rule);padding:15px 0;font-size:15px}
+.source figure{margin:22px 0;padding:18px;background:var(--side);border-radius:12px}
+.source img{display:block;margin:12px auto;max-width:100%;max-height:440px}
+dialog:has(#slicer){width:min(840px,95vw);max-height:95vh}
+dialog:has(#slicer) form{display:flex;flex-direction:column;gap:8px}
+#slicer{display:grid;gap:10px}
+#slicer .sliceTools{display:flex;gap:15px;justify-content:space-between;align-items:end}
+.sliceTools label{flex:1}.sliceTools input,.sliceTools select{padding:7px 9px;font-size:14px}
+#slicer p{font-size:13px;max-width:none}
+#paperPreview{overflow:auto;max-height:calc(95vh - 320px);min-height:130px;position:relative;background:#e1e7f3;border-radius:9px;border:1px solid #d8e0ea}
+#paperPreview canvas{display:block;width:100%;cursor:crosshair}
+#paperPreview .cut{position:absolute;width:100%;height:18px;line-height:18px;margin-top:-9px;border-top:2px dashed #28a798;color:#147266;background:linear-gradient(to right,#fff 0 52px,transparent 82px);font-size:12px;font-weight:600;cursor:pointer}
+#paperPreview .split{border-color:#235ace;color:#235ace}
+#paperPreview .cut:hover{border-color:#ed4b57;color:#a81723}
+#paperPreview .auto{pointer-events:none}
+#pieceInfo{align-self:center;flex:1;font-size:13px;color:#40587a}
+
+
+.summary .overview{border-radius:16px;padding:18px 24px;background:#eff5ff;color:#24476e}
+.overview small{letter-spacing:1.4px;font-size:11px;font-weight:700;color:#235ace}
+.overview p{margin:6px 0}
+#mm-study .mm .panel .subject .label{white-space:normal;line-height:1.25}
+.graph figcaption .katex{font-size:1.18em}
+#recording.warn span{max-width:235px}
+#mm-study .mm .liveSession .noAudio{color:#8d3c08;background:#fff3dc;border-radius:10px;padding:12px}
+

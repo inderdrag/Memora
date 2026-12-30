@@ -1,0 +1,73 @@
+(async()=>{
+ const delay=ms=>new Promise(r=>setTimeout(r,ms));
+ const $=s=>document.querySelector(s);
+ const wait=async (s,timeout=8000)=>{
+   const stop=Date.now()+timeout;
+   while(Date.now()<stop){if($(s))return $(s);await delay(70)}
+   throw Error('Missing '+s+' '+document.body.innerText.slice(-260));
+ };
+ const click=async name=>(await wait('[data-go="'+name+'"]')).click();
+ const upload=(el,base64,name,type)=>{
+   const dt=new DataTransfer();dt.items.add(new File([Uint8Array.from(atob(base64),c=>c.charCodeAt(0))],name,{type}));el.files=dt.files;
+ };
+ window.addEventListener('error',e=>window.testStatus=e.message);
+ await click('Files');await click('uploadPdf');
+ upload(await wait('#pdfUpload'),'PDF_DATA','Проверка.pdf','application/pdf');
+ $('#modal form').requestSubmit();
+ await wait('#stage:not(.loading)');await delay(180);
+ async function draw(){
+   const stage=$('#stage');stage.setPointerCapture=()=>{};
+   const r=$('#base').getBoundingClientRect();
+   const fire=(name,x,y)=>stage.dispatchEvent(new PointerEvent(name,{pointerType:'pen',pointerId:10,buttons:1,bubbles:true,clientX:r.left+x,clientY:r.top+y}));
+   fire('pointerdown',230,220);fire('pointermove',305,250);fire('pointerup',420,200);
+   await delay(200);
+ }
+ await draw();await click('next');await wait('#stage:not(.loading)');await draw();
+ await click('back');await wait('.body .line');$('.body .line').click();await wait('#stage:not(.loading)');
+ await click('export');await wait('#paperPreview canvas');
+ if($('#firstN').value!=='4'||document.querySelectorAll('.cut:not(.auto)').length!==2)throw Error('Task numbers '+$('#firstN').value);
+ $('#limit').value='0';$('#limit').dispatchEvent(new Event('change'));await click('download');
+ await wait('dialog:not([open])',20000);
+ await click('back');await click('Video');await click('materials');
+ $('#modal [name=title]').value='Вершина параболы';$('#modal select').value='1';
+ upload($('#mediaFile'),'VOICE_DATA','График.webm','video/webm');
+ $('#modal form').requestSubmit();
+ await wait('#lessonView');await wait('.summary',220000);
+ if(!$('.topic'))throw Error('Empty lesson '+$('#lessonView').textContent.slice(-360));
+ if(!$('.graph')||!$('[data-go^="studylesson:"]')||!$('[data-go^="drill:"]'))throw Error('Lesson links missing '+$('.summary').innerText.slice(0,320));
+ if($('.autoCard,.practice,.source img,#playback'))throw Error('Unrelated content in notes');
+ const id=$('[data-go^="studylesson:"]').dataset.go.split(':')[1];
+ const lessonTopic=$('.topic h2').textContent;
+ await click('source:'+id);await wait('.source img');
+ $('.source').open=true;
+ await delay(500);
+ if(!$('.source').textContent.includes('7')||!$('.source').textContent.includes('3')||!lessonTopic.includes('7'))throw Error('OCR did not recover the number and formula '+$('.source').textContent);
+ if(!$('.source img').naturalWidth)throw Error('Missing original picture');
+ if(!$('#playback').videoWidth)throw Error('Missing video');
+ if(!$('.summary').textContent.includes('ветви'))throw Error('Missing speech');
+ await click('Video');await click('source:'+id);await wait('#playback');await click('lesson:'+id);await wait('.topic');
+ await click('practice');await click('drill:'+id);await wait('.practice h2');
+ if($('.topic,.autoCard,#playback'))throw Error('Unrelated content in practice');
+ await click('cards');await click('deck:'+id);await click('show');await wait('.answers');await click('endStudy');
+ await click('notes');await click('lesson:'+id);await wait('.topic');
+ await click('studylesson:'+id);await click('show');await wait('.answers');await click('endStudy');await wait('.topic');await delay(600);
+ const submit=()=>$('#modal form').requestSubmit();
+ await click('Video');await click('removeRecording:'+id);
+ if(!$('#modal [value=file]:checked'))throw Error('Recording should be selected by default');
+ submit();await wait('#notice button');
+ if($('[data-go="source:'+id+'"]'))throw Error('Trashed recording still visible');
+ $('#notice button').click();await wait('[data-go="source:'+id+'"]');
+ await click('source:'+id);await wait('#playback');await click('removeRecording:'+id);submit();
+ await click('bin');await click('restore:rec-'+id);
+ await click('Video');await click('removeRecording:'+id);
+ $('#modal [value=all]').click();if(!$('#includeLinked')||$('#includeLinked').hidden)throw Error('Missing notice about linked cards');submit();
+ await click('bin');await wait('[data-go="restore:'+id+'"]');
+ if(!$('#rows [data-go^="restore:"]')||document.querySelectorAll('#rows .resource').length<2)throw Error('Lesson and linked cards not moved');
+ await click('restoreAll');await click('Video');await click('removeRecording:'+id);submit();
+ await click('bin');await click('purge:rec-'+id);submit();await delay(850);
+ if($('#app').inert||$('[data-go="purge:rec-'+id+'"]'))throw Error('Media purge was not completed');
+ await click('notes');await click('lesson:'+id);await wait('.topic');await click('source:'+id);await wait('.source img');
+ if($('#playback')||!$('.summary').textContent.includes('ветви'))throw Error('Recording was not removed independently');
+ await click('cards');await click('deck:'+id);await wait('[data-go=show]');
+ window.testStatus='OK worksheet, annotations, split, speech, video, frame, notes, plot, practice, cards, trash, undo, restore, purge '+id;
+})().catch(e=>window.testStatus=e.message+' '+e.stack);
